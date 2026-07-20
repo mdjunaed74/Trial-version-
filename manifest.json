@@ -1,0 +1,22 @@
+{
+  "short_name": "Project 74",
+  "name": "Project 74 | It's Me J Ecosystem",
+  "description": "Personal Ecosystem, Smart AI Assistant, Private Messaging & Community Platform",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#080a0f",
+  "theme_color": "#080a0f",
+  "display": "standalone",
+  "orientation": "portrait"
+}

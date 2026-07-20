@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Project 74 | It's Me J - Personal Ecosystem & Community Platform" />
+  <meta name="author" content="Junaed" />
+  <meta name="theme-color" content="#080a0f" />
+  
+  <title>Project 74 | It's Me J</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="theme-dark font-normal">
+
+  <div id="eventBanner" class="event-banner" style="display: none;">
+    <div class="event-content">
+      <span class="event-icon">✨🎉🎈</span>
+      <span id="eventText">Project 74 Special Celebration Mode Active!</span>
+      <span class="event-icon">🎈🎉✨</span>
+    </div>
+  </div>
+
+  <header class="glass-header">
+    <a href="#home" class="logo">J74<span class="dot">.</span></a>
+    <div class="nav-icons">
+      <button class="icon-btn" id="searchBtn" title="Smart Search"><i data-feather="search"></i></button>
+      <button class="icon-btn" id="notifBtn" title="Notifications"><i data-feather="bell"></i></button>
+      <button class="icon-btn" id="qrBtn" title="My QR Code"><i data-feather="grid"></i></button>
+      <button class="icon-btn" id="profileBtn" title="Profile & Auth"><i data-feather="user"></i></button>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-badge"><i data-feather="zap"></i> Welcome to Project 74</div>
+    <h1 class="glow-title">It's Me <span class="highlight">J</span></h1>
+    <p class="hero-desc">Personal Ecosystem, Smart AI Assistant, Private Messaging & Dynamic Community</p>
+    <div class="hero-buttons">
+      <a href="#ai" class="btn btn-glow"><i data-feather="cpu"></i> AI Assistant</a>
+      <a href="#chat" class="btn btn-outline"><i data-feather="message-square"></i> Messages & Community</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">Developer & Creator</p>
+    <div class="card glass-card">
+      <div class="about-info">
+        <h3>Junaed <span class="badge">It's Me J</span></h3>
+        <p>Project 74 এর প্রতিষ্ঠাতা ও ডেভেলপার। এটি শিক্ষা, কৃত্রিম বুদ্ধিমত্তা এবং সামাজিক যোগাযোগের একটি সমন্বিত প্ল্যাটফর্ম।</p>
+        <div class="info-grid">
+          <p><strong>Brand:</strong> It's Me J</p>
+          <p><strong>System ID:</strong> <span id="ownerUid" class="uid-tag">J74-OWNER-0001</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Skills & Tech Stack</h2>
+    <p class="section-subtitle">প্রযুক্তিগত দক্ষতা</p>
+    <div class="card glass-card skills-grid">
+      <div class="skill-item"><span>🌐 JavaScript / Web</span></div>
+      <div class="skill-item"><span>🔥 Firebase Auth & DB</span></div>
+      <div class="skill-item"><span>🤖 Offline AI & NLP</span></div>
+      <div class="skill-item"><span>📱 PWA & Service Workers</span></div>
+      <div class="skill-item"><span>🎨 Glassmorphism UI</span></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-subtitle">আমার তৈরি প্রজেক্টসমূহ</p>
+    <div class="projects-grid">
+      <div class="card glass-card">
+        <h3>🚀 Project 74 Web Ecosystem</h3>
+        <p>অল-ইন-ওয়ান সোশ্যাল, এআই ও কমিউনিটি প্ল্যাটফর্ম।</p>
+      </div>
+      <div class="card glass-card">
+        <h3>🤖 P74 Engine</h3>
+        <p>ইন্টারনেট ছাড়াই বাংলা ও ইংরেজি প্রশ্নের উত্তর দেওয়া সম্ভব।</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Contact Me</h2>
+    <p class="section-subtitle">সরাসরি বার্তা পাঠান</p>
+    <div class="card glass-card">
+      <form id="contactForm">
+        <input type="text" id="contactName" placeholder="আপনার নাম" required />
+        <input type="email" id="contactEmail" placeholder="আপনার ইমেইল" required />
+        <textarea id="contactMessage" rows="4" placeholder="আপনার বার্তা লিখে পাঠান..." required></textarea>
+        <button type="submit" class="btn btn-glow btn-full">পাঠিয়ে দিন 📤</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="ai">
+    <h2 class="section-title">AI Assistant</h2>
+    <p class="section-subtitle">Ask Project 74 AI (Offline & Online Search Fallback)</p>
+    <div class="card glass-card ai-card">
+      <div class="chat-header-tools">
+        <h3><i data-feather="bot"></i> Project 74 AI</h3>
+        <button class="clear-btn" id="clearChatBtn" type="button"><i data-feather="trash-2"></i> Clear</button>
+      </div>
+      
+      <div id="chatMessages" class="chat-messages">
+        <div class="chat-bubble ai">👋 হ্যালো! আমি Project 74 AI। কীভাবে সাহায্য করতে পারি?</div>
+      </div>
+
+      <div class="chat-input-wrapper">
+        <input type="text" id="chatInput" placeholder="Ask in Bangla or English..." autocomplete="off" />
+        <button class="chat-action-btn" id="pasteBtn" title="Paste" type="button"><i data-feather="clipboard"></i></button>
+        <button class="chat-action-btn" id="voiceBtn" title="Speech to Text" type="button"><i data-feather="mic"></i></button>
+        <button class="chat-action-btn send-btn" id="sendBtn" type="button"><i data-feather="send"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="chat">
+    <h2 class="section-title">Chat & Community</h2>
+    <p class="section-subtitle">Private Messaging, Group System & Friend Network</p>
+
+    <div class="chat-hub-tabs">
+      <button class="tab-btn active" data-tab="privateTab"><i data-feather="message-circle"></i> Private Chat</button>
+      <button class="tab-btn" data-tab="groupsTab"><i data-feather="users"></i> Groups</button>
+      <button class="tab-btn" data-tab="friendsTab"><i data-feather="user-check"></i> Friends System</button>
+    </div>
+
+    <div id="privateTab" class="tab-content active card glass-card">
+      <div class="chat-list-header">
+        <input type="text" id="msgSearch" placeholder="Search message or UID..." />
+      </div>
+      <div id="privateChatList" class="user-chat-list">
+        <p class="text-sub text-center">আপনার মেসেজ তালিকা খালি।</p>
+      </div>
+    </div>
+
+    <div id="groupsTab" class="tab-content card glass-card">
+      <div class="group-controls">
+        <input type="text" id="groupSearchInput" placeholder="Search Public Group ID (e.g. J74-GRP-101)..." />
+        <button class="btn btn-sm btn-glow" id="createGroupBtn">+ Create Group</button>
+      </div>
+      <div id="groupList" class="group-list">
+        <p class="text-sub text-center">কোনো সক্রিয় গ্রুপ পাওয়া যায়নি।</p>
+      </div>
+    </div>
+
+    <div id="friendsTab" class="tab-content card glass-card">
+      <div class="search-uid-box">
+        <input type="text" id="uidSearchInput" placeholder="Enter Unique UID (e.g. J74-USER-8832)" />
+        <button class="btn btn-sm btn-glow" id="searchUidBtn">Find User</button>
+      </div>
+      <div id="friendsList" class="friends-list">
+        <p class="text-sub text-center">ইউনিক UID লিখে বন্ধুদের খুঁজুন।</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="settings">
+    <h2 class="section-title">Settings & Customization</h2>
+    <p class="section-subtitle">Theme, Font Size & Privacy Control</p>
+    <div class="card glass-card">
+      <div class="setting-item">
+        <label for="themeSelect">🎨 App Theme</label>
+        <select id="themeSelect">
+          <option value="dark">Dark Mode</option>
+          <option value="light">Light Mode</option>
+          <option value="gold">Gold Theme</option>
+          <option value="blue">Blue Theme</option>
+          <option value="glass">Glassmorphism Mode</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <label for="fontSizeSelect">🔤 Font Size</label>
+        <select id="fontSizeSelect">
+          <option value="small">Small</option>
+          <option value="normal" selected>Normal</option>
+          <option value="large">Large</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <label for="languageSelect">🌍 Language</label>
+        <select id="languageSelect">
+          <option value="bn">বাংলা (Bangla)</option>
+          <option value="en">English</option>
+          <option value="auto">Auto Detect</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <label for="privacySelect">🔒 Profile Privacy</label>
+        <select id="privacySelect">
+          <option value="public">Public (সবাই দেখতে পাবে)</option>
+          <option value="lock">Lock Profile (লক থাকবে)</option>
+          <option value="hide">Hide (অর্ধেক UID দেখাবে)</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <label>🛡️ System Admin</label>
+        <button class="btn btn-sm btn-outline" id="secretOwnerAccessBtn">Owner Panel Access</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="admin" class="hidden-panel" style="display: none;">
+    <h2 class="section-title">🛡️ Owner Admin Dashboard</h2>
+    <p class="section-subtitle">Secret Platform Controls</p>
+    <div class="card glass-card admin-card">
+      <h3>✨ Special Celebration Theme Control</h3>
+      <div class="admin-control-item">
+        <span>স্পেশাল সাজ/ইভেন্ট মোড:</span>
+        <button class="btn btn-sm btn-glow" id="toggleEventBtn">ON / OFF টগল করুন</button>
+      </div>
+      <p class="text-sub mt-10">নোট: ৩ আগস্ট ও ৬ এপ্রিল স্বয়ংক্রিয়ভাবে অন হবে। আপনি চাইলে যেকোনো দিন ম্যানুয়ালি অন রাখতে পারেন।</p>
+      
+      <hr class="divider" />
+      <h3>📊 Platform Analytics</h3>
+      <p>👁️ Visitor Count: <strong id="visitorCount">1</strong></p>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <a href="#home" class="nav-item active"><i data-feather="home"></i><span>Home</span></a>
+    <a href="#ai" class="nav-item"><i data-feather="cpu"></i><span>AI Chat</span></a>
+    <a href="#chat" class="nav-item"><i data-feather="message-square"></i><span>Chat</span></a>
+    <a href="#settings" class="nav-item"><i data-feather="settings"></i><span>Settings</span></a>
+  </nav>
+
+  <div id="authModal" class="modal">
+    <div class="modal-content glass-card">
+      <button class="close-btn" id="closeAuthModal">✖</button>
+      <div class="auth-header text-center">
+        <h3>Project 74 Account</h3>
+        <p class="section-subtitle">লগইন অথবা নতুন অ্যাকাউন্ট তৈরি করুন</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="showLoginTab">লগইন</button>
+        <button class="tab-btn" id="showSignupTab">সাইন আপ</button>
+      </div>
+
+      <form id="emailAuthForm" class="auth-form">
+        <div class="form-group">
+          <label for="authEmail">ইমেইল (Gmail)</label>
+          <input type="email" id="authEmail" placeholder="example@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">পাসওয়ার্ড</label>
+          <input type="password" id="authPassword" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-glow btn-full" id="authSubmitBtn">লগইন করুন</button>
+      </form>
+
+      <div class="auth-divider"><span>অথবা</span></div>
+
+      <div class="auth-social-buttons">
+        <button class="btn btn-outline btn-full" id="googleAuthBtn">🌐 Google দিয়ে সাইন ইন</button>
+        <button class="btn btn-outline btn-full btn-guest" id="guestAuthBtn">👤 গেস্ট হিসেবে প্রবেশ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="qrModal" class="modal">
+    <div class="modal-content glass-card text-center">
+      <button class="close-btn" id="closeQrModal">✖</button>
+      <h3>Your Unique QR Code</h3>
+      <div id="qrContainer" class="qr-box">
+        <div class="qr-placeholder">🔲 J74-QR-CODE</div>
+      </div>
+      <p class="text-sub" id="qrUidText">UID: J74-USER-8832</p>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Project 74</strong> | Brand: It's Me J</p>
+    <p>© <span id="year"></span> Project 74. All Rights Reserved.</p>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

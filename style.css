@@ -1,0 +1,465 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================
+   1. RESET & VARIABLE DEFINITIONS
+   ========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --primary: #FFD700;
+  --primary-glow: rgba(255, 215, 0, 0.35);
+  --secondary: #00F0FF;
+  --bg-main: #080A0F;
+  --bg-card: rgba(21, 26, 38, 0.65);
+  --bg-header: rgba(8, 10, 15, 0.75);
+  --text-main: #F3F4F6;
+  --text-sub: #9CA3AF;
+  --border: rgba(255, 255, 255, 0.08);
+  --danger: #FF4C4C;
+  --success: #00E676;
+  --base-font-size: 16px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Theme Variants --- */
+body.theme-light {
+  --primary: #EAB308;
+  --primary-glow: rgba(234, 179, 8, 0.2);
+  --secondary: #0284C7;
+  --bg-main: #F8FAFC;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-header: rgba(248, 250, 252, 0.85);
+  --text-main: #0F172A;
+  --text-sub: #64748B;
+  --border: rgba(0, 0, 0, 0.08);
+}
+
+body.theme-gold {
+  --primary: #FFD700;
+  --primary-glow: rgba(255, 215, 0, 0.4);
+  --secondary: #FFB700;
+  --bg-main: #120E02;
+  --bg-card: rgba(28, 23, 8, 0.75);
+  --bg-header: rgba(18, 14, 2, 0.85);
+  --text-main: #FFF8E7;
+  --text-sub: #D4C59A;
+  --border: rgba(255, 215, 0, 0.15);
+}
+
+body.theme-blue {
+  --primary: #00F0FF;
+  --primary-glow: rgba(0, 240, 255, 0.35);
+  --secondary: #3B82F6;
+  --bg-main: #040B14;
+  --bg-card: rgba(10, 22, 38, 0.7);
+  --bg-header: rgba(4, 11, 20, 0.85);
+  --text-main: #FFFFFF;
+  --text-sub: #8FA8C8;
+  --border: rgba(0, 240, 255, 0.15);
+}
+
+body.theme-glass {
+  --primary: #00F0FF;
+  --primary-glow: rgba(0, 240, 255, 0.3);
+  --secondary: #FFD700;
+  --bg-main: #0A0D14;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --bg-header: rgba(10, 13, 20, 0.5);
+  --text-main: #FFFFFF;
+  --text-sub: #CBD5E1;
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+/* --- Font Size Control --- */
+body.font-small { --base-font-size: 14px; }
+body.font-normal { --base-font-size: 16px; }
+body.font-large { --base-font-size: 18px; }
+
+/* ==========================================
+   2. GLOBAL BASE STYLES
+   ========================================== */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: var(--base-font-size);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  padding-bottom: 90px;
+  overflow-x: hidden;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; border: none; cursor: pointer; outline: none; transition: var(--transition); }
+input, textarea, select { font-family: inherit; outline: none; }
+
+/* ==========================================
+   3. HEADER & TOP NAVIGATION
+   ========================================== */
+.glass-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 14px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-header);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  z-index: 999;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+
+.logo .dot { color: var(--primary); }
+
+.nav-icons { display: flex; gap: 10px; }
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.icon-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.icon-btn svg { width: 18px; height: 18px; }
+
+/* ==========================================
+   4. LAYOUT & CARDS
+   ========================================== */
+section { padding: 90px 8% 30px; }
+
+.section-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-sub);
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Hero Section */
+.hero {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-badge {
+  background: rgba(255, 215, 0, 0.1);
+  color: var(--primary);
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--primary-glow);
+  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.glow-title {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 15px;
+}
+
+.glow-title .highlight {
+  color: var(--primary);
+  text-shadow: 0 0 25px var(--primary-glow);
+}
+
+.hero-desc {
+  color: var(--text-sub);
+  max-width: 550px;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+.hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+/* Buttons */
+.btn {
+  padding: 12px 28px;
+  border-radius: 40px;
+  background: var(--text-main);
+  color: var(--bg-main);
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-glow {
+  background: var(--primary);
+  color: #000;
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.btn-glow:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px var(--primary-glow);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+}
+
+.btn-outline:hover { border-color: var(--text-main); }
+.btn-sm { padding: 8px 18px; font-size: 12px; }
+.btn-full { width: 100%; justify-content: center; margin-top: 10px; }
+
+/* Grid Structures */
+.info-grid { display: grid; gap: 8px; margin-top: 12px; font-size: 14px; }
+.skills-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.skill-item { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); padding: 10px 18px; border-radius: 12px; font-weight: 500; font-size: 13px; }
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; }
+
+/* Contact Form */
+#contactForm input, #contactForm textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 15px;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+/* ==========================================
+   5. AI ASSISTANT UI
+   ========================================== */
+.ai-card { max-width: 800px; margin: 0 auto; }
+.chat-header-tools { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.clear-btn { background: rgba(255, 76, 76, 0.15); color: var(--danger); border: 1px solid rgba(255, 76, 76, 0.3); padding: 5px 12px; border-radius: 20px; font-size: 12px; display: flex; align-items: center; gap: 4px; }
+
+.chat-messages {
+  max-height: 380px;
+  min-height: 150px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 15px;
+  padding-right: 5px;
+}
+
+.chat-bubble {
+  padding: 12px 16px;
+  border-radius: 18px;
+  max-width: 82%;
+  font-size: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.chat-bubble.user { align-self: flex-end; background: var(--primary); color: #000; font-weight: 600; border-bottom-right-radius: 4px; }
+.chat-bubble.ai { align-self: flex-start; background: rgba(255, 255, 255, 0.05); color: var(--text-main); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+
+.chat-input-wrapper {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 35px;
+  padding: 4px 6px 4px 15px;
+}
+
+.chat-input-wrapper input { flex: 1; height: 42px; background: transparent; border: none; color: var(--text-main); }
+.chat-action-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); display: flex; justify-content: center; align-items: center; }
+.send-btn { background: var(--primary); color: #000; }
+
+/* ==========================================
+   6. CHAT & COMMUNITY HUB
+   ========================================== */
+#chat .glass-card { max-width: 800px; margin: 0 auto 20px; }
+
+.chat-hub-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+
+.tab-btn {
+  padding: 10px 20px;
+  border-radius: 30px;
+  background: var(--bg-card);
+  color: var(--text-sub);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tab-btn.active { background: var(--primary); color: #000; border-color: var(--primary); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.chat-list-header input, .group-controls input, .search-uid-box input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.search-uid-box, .group-controls { display: flex; gap: 8px; margin-bottom: 15px; }
+.search-uid-box input, .group-controls input { margin-bottom: 0; }
+
+/* Settings Controls */
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.setting-item:last-child { border-bottom: none; }
+
+.setting-item select {
+  background: var(--bg-main);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+
+/* Admin Control Item */
+.admin-control-item { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+
+/* ==========================================
+   7. MODALS, EVENTS & BOTTOM NAV
+   ========================================== */
+.event-banner {
+  background: linear-gradient(90deg, #ff007f, #7928ca, #00dfd8);
+  color: #fff;
+  text-align: center;
+  padding: 10px 15px;
+  font-weight: bold;
+  font-size: 13px;
+  animation: partyGlow 2s infinite alternate;
+}
+
+.event-content { display: flex; justify-content: center; align-items: center; gap: 10px; }
+
+@keyframes partyGlow {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 2000;
+  padding: 20px;
+}
+
+.modal.show { display: flex !important; }
+
+.close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 65px;
+  background: var(--bg-header);
+  backdrop-filter: blur(20px);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  z-index: 999;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text-sub);
+  font-size: 11px;
+  font-weight: 500;
+  gap: 4px;
+}
+
+.nav-item svg { width: 20px; height: 20px; }
+.nav-item.active { color: var(--primary); }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--text-sub);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.badge { background: rgba(0, 240, 255, 0.15); color: var(--secondary); font-size: 11px; padding: 3px 8px; border-radius: 10px; }
+.uid-tag { font-family: monospace; color: var(--primary); }
+.divider { border: 0; height: 1px; background: var(--border); margin: 15px 0; }
+.text-center { text-align: center; }
+.text-sub { color: var(--text-sub); font-size: 13px; }
+.mt-10 { margin-top: 10px; }
